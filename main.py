@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 
 load_dotenv()
 
@@ -15,7 +16,7 @@ def main():
     given the information {information} about a person I want to create:
     1. A short summary
     2. Two interesting facts about them
-    
+
     Provide the response in a concise manner with bullet points less than 100 words.
     """
 
@@ -23,7 +24,8 @@ def main():
         input_variables=["information"],
         template=summary_template,)
         
-    llm = ChatOpenAI(model_name="gpt-5.1", temperature=0)
+    # llm = ChatOpenAI(model_name="gpt-5.1", temperature=0)
+    llm = ChatOllama(model="gemma3:270m", temperature=0)
 
     chain = summary_prompt_template | llm
     response = chain.invoke({"information": information})

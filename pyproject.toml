@@ -11,4 +11,5 @@ dependencies = [
     "langchain-ollama>=1.0.0",
     "langchain-openai>=1.0.3",
     "python-dotenv>=1.2.1",
+    "requests>=2.32.5",
 ]
